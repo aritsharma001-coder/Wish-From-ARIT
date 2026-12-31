@@ -120,6 +120,8 @@
     </div>
   </section>
 
+  <audio id="bgm" src="bgm.mp3" loop preload="auto"></audio>
+
   <section id="stage-3" class="stage">
     <div class="glass-card" style="max-height:90vh;overflow-y:auto;">
       <div class="card-meta">
@@ -145,7 +147,6 @@ bgm.volume = 0.5;
 function tryPlayMusic() {
   if (!bgm) return;
   bgm.play().catch(() => {
-    // ব্রাউজার আটকালে প্রথম যেকোনো ট্যাপ/ক্লিকেই বাজবে
     const unlockAudio = () => {
       bgm.play().catch(() => {});
       document.removeEventListener("click", unlockAudio);
